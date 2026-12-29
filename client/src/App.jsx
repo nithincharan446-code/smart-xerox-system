@@ -17,7 +17,7 @@ export default function App(){
   const [ownerToken, setOwnerToken] = useState(localStorage.getItem('ownerToken') || '');
   const [online, setOnline] = useState(false);
   const [notice, setNotice] = useState('');
-  const [shopUrl, setShopUrl] = useState(localStorage.getItem('shopUrl') || window.location.origin);
+  const [shopUrl, setShopUrl] = useState(() => localStorage.getItem('shopUrl') || window.location.origin);
   const [branches, setBranches] = useState([]);
   const [voiceActive, setVoiceActive] = useState(false);
   const [viewingOrder, setViewingOrder] = useState(null);
