@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS smart_xerox CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE smart_xerox;
+CREATE TABLE IF NOT EXISTS upload_sessions (
+  id CHAR(36) PRIMARY KEY,
+  expires_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id CHAR(36) PRIMARY KEY,
+  session_id CHAR(36) NOT NULL,
+  original_name VARCHAR(255) NOT NULL,
+  stored_name VARCHAR(255) NOT NULL,
+  mime_type VARCHAR(100) NOT NULL,
+  file_size BIGINT NOT NULL,
+  copies INT NOT NULL DEFAULT 1,
+  color_mode VARCHAR(30) NOT NULL,
+  paper_size VARCHAR(20) NOT NULL,
+  sides VARCHAR(30) NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'pending',
+  print_job_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX(status), INDEX(created_at)
+);
