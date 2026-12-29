@@ -254,8 +254,8 @@ export default function App(){
                   <p className="qr-active-desc">Each login creates a unique QR session token for security.</p>
                   <button className="primary small" onClick={regenerateUniqueQr}><RefreshCw size={12} /> Regenerate Unique QR</button>
                   <div className="qr-url-box">
-                    <input value={shopUrl} onChange={e => updateShopUrl(e.target.value)} placeholder="http://172.20.10.2:5173" />
-                    <button className="secondary small" onClick={() => updateShopUrl('http://172.20.10.2:5173')} title="Set to Wi-Fi IP">Set Wi-Fi IP</button>
+                    <input value={shopUrl} onChange={e => updateShopUrl(e.target.value)} placeholder={`http://${window.location.hostname}:5000`} />
+                    <button className="secondary small" onClick={() => updateShopUrl(`http://${window.location.hostname}:5000`)} title="Set to Shop IP Port 5000">Set Shop IP (Port 5000)</button>
                   </div>
                   <button className="secondary small" onClick={() => window.print()}>Print Counter QR</button>
                 </div>
@@ -279,10 +279,10 @@ export default function App(){
               <h2>Unique Session Scan & Print</h2>
               <p>Display this unique QR code at your shop counter. Each session generates an encrypted unique QR token.</p>
               <div className="qr-url-config">
-                <label><b>Shop Base URL (for phone scanning):</b>
+                <label><b>Shop Base URL (Port 5000 Public/Local):</b>
                   <div className="qr-url-row">
-                    <input value={shopUrl} onChange={e => updateShopUrl(e.target.value)} placeholder="http://172.20.10.2:5173" />
-                    <button className="secondary" onClick={() => updateShopUrl('http://172.20.10.2:5173')}>Use Wi-Fi IP (172.20.10.2)</button>
+                    <input value={shopUrl} onChange={e => updateShopUrl(e.target.value)} placeholder={`http://${window.location.hostname}:5000`} />
+                    <button className="secondary" onClick={() => updateShopUrl(`http://${window.location.hostname}:5000`)}>Use Shop IP (Port 5000)</button>
                     <button className="primary" onClick={regenerateUniqueQr}><RefreshCw size={14} /> New Unique QR</button>
                   </div>
                 </label>
